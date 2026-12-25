@@ -1,0 +1,34 @@
+name: False positive or false negative
+description: Report an incorrect SkillQuarantine verdict with an inert fixture
+title: "[scan] "
+labels: ["scanner"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Result type
+      options:
+        - False negative (dangerous pattern missed)
+        - False positive (benign pattern blocked)
+        - Incorrect capability or severity
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimized inert fixture
+      description: Use example.invalid. Never paste real credentials or working malware.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual verdict
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SkillQuarantine version or commit
+    validations:
+      required: true
